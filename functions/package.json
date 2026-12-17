@@ -7,7 +7,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "migrate-admin-claims": "node scripts/migrate-admin-claims.js"
+    "migrate-admin-claims": "node scripts/migrate-admin-claims.js",
+    "bootstrap-super-admin": "node scripts/bootstrap-super-admin.js"
   },
   "dependencies": {
     "firebase-admin": "^13.5.0",

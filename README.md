@@ -119,4 +119,15 @@ The production backend now uses the `question-master-api` Cloudflare Worker for 
 
    The migration uses the Admin SDK, preserves unrelated claims, and changes only an already-approved admin profile. The user must sign out and sign in again, or force an ID-token refresh, before the new claim reaches the browser.
 
+If the super-admin Firebase account was deleted, create it again through the trusted Admin SDK tooling. The command below creates or updates the Firebase Auth account, approves its Firestore profile, and assigns the required custom claims. Supply the password through an environment variable and keep it out of shell history and source control:
+
+```bash
+cd functions
+$env:SUPER_ADMIN_PASSWORD = 'use-a-temporary-password-here'
+npm run bootstrap-super-admin -- --email your-admin@example.com --apply
+Remove-Item Env:SUPER_ADMIN_PASSWORD
+```
+
+The script requires Application Default Credentials, such as a local Firebase Admin SDK service-account setup. After it completes, sign in again so Firebase issues a token containing `role: "admin"` and `isSuperAdmin: true`.
+
 Do not restore the old client-side email check. Authorization is enforced by Firebase custom claims, Cloudflare Worker checks, and Firestore Rules. The Worker source and configuration are in `cloudflare-worker/`.
