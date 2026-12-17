@@ -10,7 +10,10 @@ export async function callBackend(name, data = {}) {
     error.code = 'unauthenticated';
     throw error;
   }
-  const token = await user.getIdToken();
+  // Claims such as isSuperAdmin can change while the user is signed in.
+  // Always send a freshly refreshed token so the Worker sees the same role
+  // that the application UI has already loaded.
+  const token = await user.getIdToken(true);
   const response = await fetch(`${backendUrl}/${name}`, {
     method: 'POST',
     headers: {

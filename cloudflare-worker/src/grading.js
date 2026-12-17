@@ -13,7 +13,11 @@ function requiredString(value, field, maxLength = 300) {
 }
 
 function assertQuizOwner(quiz, user) {
-  if (!quiz || (quiz.createdBy?.uid !== user.uid && !user.isSuperAdmin)) throw new Error('FORBIDDEN');
+  if (!quiz || (quiz.createdBy?.uid !== user.uid && !user.isSuperAdmin)) {
+    const error = new Error('You do not have permission to mark this quiz.');
+    error.code = 'FORBIDDEN';
+    throw error;
+  }
 }
 
 function hydrateCorrectAnswers(answers, quiz, keyDocument) {
